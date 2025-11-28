@@ -62,9 +62,14 @@ if st.button("Predict"):
         flat = resized.flatten().reshape(1, -1)
 
         # Predict
+        # Predict
         pred = model.predict(flat)[0]
-
         st.success(f"Predicted Digit: *{pred}*")
 
-        st.image(resized, caption="Processed Input (8 x 8)")
+        # ↓↓↓ FIX: convert a display-safe version (0–255) ↓↓↓
+        display_img = (resized / 16.0) * 255
+        display_img = display_img.astype(np.uint8)
+
+        st.image(display_img, caption="Processed Input (8 x 8)", width=150)
+
 
