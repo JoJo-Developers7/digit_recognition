@@ -56,7 +56,7 @@ if st.button("Predict"):
         resized = cv2.resize(gray, (8, 8))
 
         # Normalize to match training data
-        resized = resized / 16.0 * 16.0  
+        resized = resized / 255 * 16.0  
 
         # Flatten into 64 features
         flat = resized.flatten().reshape(1, -1)
@@ -67,3 +67,4 @@ if st.button("Predict"):
         st.success(f"Predicted Digit: *{pred}*")
 
         st.image(resized, caption="Processed Input (8 x 8)")
+
